@@ -1,0 +1,454 @@
+/* --- 전역 스타일 및 변수 정의 --- */
+:root {
+    --bg-color: #0b0f19;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-blur: blur(25px);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --btn-num-bg: rgba(255, 255, 255, 0.05);
+    --btn-num-hover: rgba(255, 255, 255, 0.1);
+    --btn-num-active: rgba(255, 255, 255, 0.15);
+    
+    --btn-op-bg: rgba(99, 102, 241, 0.15);
+    --btn-op-color: #818cf8;
+    --btn-op-hover: rgba(99, 102, 241, 0.25);
+    
+    --btn-eq-bg: linear-gradient(135deg, #6366f1, #a855f7);
+    --btn-eq-shadow: rgba(168, 85, 247, 0.35);
+    
+    --btn-danger-bg: rgba(239, 68, 68, 0.15);
+    --btn-danger-color: #f87171;
+    --btn-danger-hover: rgba(239, 68, 68, 0.25);
+    
+    --transition-speed: 0.25s;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- 아름다운 배경 데코레이션 --- */
+.background-decorations {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.55;
+    animation: floatAnimation 20s infinite ease-in-out;
+}
+
+.circle-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #3b82f6 0%, #1d4ed8 100%);
+    top: -10%;
+    left: -10%;
+}
+
+.circle-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #db2777 0%, #9d174d 100%);
+    bottom: -15%;
+    right: -10%;
+    animation-delay: -5s;
+}
+
+.circle-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #8b5cf6 0%, #5b21b6 100%);
+    top: 40%;
+    left: 60%;
+    animation-delay: -10s;
+}
+
+@keyframes floatAnimation {
+    0%, 100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-40px) scale(1.15) rotate(180deg);
+    }
+}
+
+/* --- 계산기 메인 컨테이너 (글래스모피즘) --- */
+.calculator-container {
+    width: 375px;
+    height: 680px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border-radius: 32px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition-speed) cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.calculator-container:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.1);
+}
+
+/* --- 상단 헤더 --- */
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #f8fafc 30%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    transform: scale(1.05);
+}
+
+.icon-btn:active {
+    transform: scale(0.95);
+}
+
+/* --- 디스플레이 영역 --- */
+.calc-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 10px 8px;
+    margin-bottom: 24px;
+    word-break: break-all;
+    word-wrap: break-word;
+}
+
+.prev-operand {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    min-height: 28px;
+    text-align: right;
+    width: 100%;
+    margin-bottom: 8px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+.curr-operand {
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+    width: 100%;
+    line-height: 1.1;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none; /* Firefox */
+}
+
+.curr-operand::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+/* --- 키패드 영역 --- */
+.calc-keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* --- 공통 버튼 스타일 --- */
+.btn {
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    outline: none;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    height: 62px;
+    border-radius: 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+}
+
+/* 버튼 마이크로 인터랙션 */
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(1px) scale(0.97);
+}
+
+/* 숫자 버튼 */
+.btn-number {
+    background: var(--btn-num-bg);
+}
+
+.btn-number:hover {
+    background: var(--btn-num-hover);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-number:active {
+    background: var(--btn-num-active);
+}
+
+/* 0 버튼 확장 (레이아웃 조정을 위해 grid-column 설정) */
+.btn-zero {
+    grid-column: span 2;
+    aspect-ratio: auto;
+}
+
+/* 연산자 버튼 */
+.btn-operator {
+    background: var(--btn-op-bg);
+    color: var(--btn-op-color);
+    font-weight: 600;
+    font-size: 1.6rem;
+}
+
+.btn-operator:hover {
+    background: var(--btn-op-hover);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+}
+
+/* 특수 기능 버튼 (AC, C 등) */
+.btn-action {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+.btn-action:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* 지우기 / 전체 삭제 등 위험 요소 버튼 */
+.btn-danger {
+    background: var(--btn-danger-bg);
+    color: var(--btn-danger-color);
+}
+
+.btn-danger:hover {
+    background: var(--btn-danger-hover);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+}
+
+/* 등호 (=) 버튼 */
+.btn-equals {
+    background: var(--btn-eq-bg);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.6rem;
+    grid-column: span 1;
+    grid-row: span 2;
+    height: 136px;
+    box-shadow: 0 8px 20px var(--btn-eq-shadow);
+}
+
+.btn-equals:hover {
+    box-shadow: 0 12px 25px var(--btn-eq-shadow), 0 0 15px rgba(168, 85, 247, 0.4);
+    filter: brightness(1.1);
+}
+
+/* --- 계산 기록 슬라이드 패널 --- */
+.history-panel {
+    position: absolute;
+    top: 0;
+    right: -100%; /* 대기 상태 (오른쪽 밖으로 밀려남) */
+    width: 100%;
+    height: 100%;
+    background: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    z-index: 10;
+    transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.history-panel.active {
+    right: 0; /* 표시 상태 */
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 15px;
+}
+
+.history-header h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-right: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.history-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.empty-history {
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.95rem;
+}
+
+/* 기록 아이템 스타일 */
+.history-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 12px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.2s ease;
+}
+
+.history-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateX(-3px);
+}
+
+.history-item-expr {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    word-break: break-all;
+}
+
+.history-item-result {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #60a5fa;
+    word-break: break-all;
+}
+
+/* 기록 푸터 */
+.history-footer {
+    padding-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-clear-history {
+    background: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #f87171;
+    font-size: 0.9rem;
+    padding: 8px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    font-weight: 500;
+    width: 100%;
+}
+
+.btn-clear-history:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+.btn-clear-history:active {
+    transform: scale(0.98);
+}
+
+/* --- 모바일 장치 및 작은 화면 대응 --- */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+    
+    .calculator-container {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+    
+    .circle {
+        display: none; /* 모바일 성능 및 레이아웃을 위해 비활성화 */
+    }
+}
